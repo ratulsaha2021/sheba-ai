@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0b1020;
+  --muted: #5d6474;
+  --line: #e6e8ee;
+  --surface: #f4f5f8;
+  --paper: #fbfbfc;
+  --accent: #4f46e5;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-paper: var(--paper);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans), var(--font-bangla), system-ui, sans-serif;
+  --font-bangla: var(--font-bangla), var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), var(--font-bangla), system-ui, sans-serif;
+}
+
+/* Bangla needs a little more line height than Latin to keep matras from colliding. */
+:lang(bn) {
+  line-height: 1.7;
+}
+:lang(bn) h1,
+:lang(bn) h2 {
+  line-height: 1.35;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-ink px-7 py-4 font-medium text-white shadow-lg shadow-indigo-950/20 transition hover:-translate-y-0.5 hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent active:translate-y-0;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600;
+  }
+  .card {
+    @apply rounded-3xl border border-line bg-white p-6;
+  }
+}
+
+.orb-glow {
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.35), rgba(56, 189, 248, 0.18) 45%, transparent 70%);
+  filter: blur(40px);
+}
+
+.orb-fallback {
+  background: radial-gradient(circle at 35% 30%, #7dd3fc, #6366f1 45%, #111a47 80%);
+  animation: orb-breathe 5s ease-in-out infinite;
+}
+
+@keyframes orb-breathe {
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orb-fallback {
+    animation: none;
+  }
+}

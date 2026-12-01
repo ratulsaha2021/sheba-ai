@@ -1,0 +1,42 @@
+{
+  "name": "sheba-ai",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:int": "vitest run --config vitest.integration.config.mts",
+    "db:migrate": "node scripts/db-apply.mjs",
+    "db:seed": "node scripts/db-apply.mjs --seed",
+    "test:e2e": "node tests/e2e/call.e2e.mjs",
+    "portal:user": "node scripts/create-reviewer.mjs",
+    "test:e2e:talk": "node tests/e2e/conversation.e2e.mjs",
+    "test:e2e:portal": "node tests/e2e/portal.e2e.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^3.3.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "pg": "^8.23.1",
+    "puppeteer-core": "^25.17.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.0"
+  }
+}
